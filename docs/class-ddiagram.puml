@@ -1,0 +1,57 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+
+class Main {
+    + {static} main(): void
+}
+
+class Enterprise {
+    + Enterprise(drivers: List<Driver>, vehicles: List<Vehicle>)
+    + assignVehicleToDriver(chassisNumber: String, driverEmailAddress: String): void
+    - getDriverByEmailAddress(driverEmailAddress: String): Driver
+    - getVehicleByChassisNumber(chassisNumber: String): Vehicle
+}
+
+class Person {
+    + emailAddress: String
+    + Person(emailAddress: String)
+}
+
+class Driver {
+    + Driver(emailAddress: String)
+    + takeVehicle(vehicle: Vehicle) : void
+}
+
+class Vehicle {
+    + chassisNumber: String
+    - available: Boolean = true
+    + Vehicle(chassisNumber: String)
+    + isAvailable(): Boolean
+    + assign(): void
+}
+
+class DriverNotFoundException <<exception>>
+class VehicleNotFoundException <<exception>>
+class VehicleAlreadyAssignedException <<exception>>
+
+'Héritage
+Person <|-- Driver
+
+'Associations
+Enterprise "1" --> "0..*" Driver: drivers
+Enterprise "1" --> "0..*" Vehicle: vehicles
+
+'Attribution
+Driver "0..1" --> "0..*" Vehicle: vehicles
+
+'épendances
+Main ..> Enterprise
+Main ..> Driver : creates
+Main ..> Vehicle : creates
+
+Enterprise ..> DriverNotFoundException: raises
+Enterprise ..> VehicleNotFoundException: raises
+Driver ..> VehicleAlreadyAssignedException: raises
+
+@enduml
